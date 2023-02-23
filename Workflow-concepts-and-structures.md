@@ -42,4 +42,4 @@ To create or format output for downstream metagenomic read classification databa
   * From the GTDB representative genome tarball
 
 # Exporing the FlexTaxD database
-The FlexTaxD database (Fdb) can be compiled into a downstream metagenomic read classification tool using the `flextaxd-create` command supplied with `--create_db` and `--dbprogram` arguments. Optionally, structured files can be exported (for manual import to, i.e., downstream software) by invoking the `flextaxd` command supplied with `--outdir`, `--dump`, and optionally `--dbprogram` arguments. Additional formatting options exist, see `flextaxd --help`
+The FlexTaxD database (Fdb) can be compiled into a downstream metagenomic read classification tool using the `flextaxd-create` command supplied with `--create_db` and `--dbprogram` arguments. Optionally, structured files can be exported (for manual import to downstream software) by invoking the `flextaxd` command supplied with `--outdir`, `--dump`, and optionally `--dbprogram` arguments. Additional formatting options exist, see `flextaxd --help`

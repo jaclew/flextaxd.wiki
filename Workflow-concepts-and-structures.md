@@ -8,7 +8,7 @@ FlexTaxD includes two major commands, `flextaxd` and `flextaxd-create`, that are
 
 # FlexTaxD file-structure
 The core file structure of a FlexTaxD directory include
-* Taxonomic file(s) to crease the FlexTaxD database (Fdb)
+* Taxonomic file(s) to create the FlexTaxD database (Fdb)
   * [additional taxonomic file(s) to modify the Fdb]
 * The Fdb
 * [A directory of genome files]
@@ -22,7 +22,7 @@ The following formats and files for taxonomy are supported by FlexTaxD:
   * [*_accession2taxid]
 * GTDB
   * *_taxonomy.tsv
-* FlexTaxD-formatted (FTD)
+* FlexTaxD-formatted
   * tree2tax.tsv
   * genome2tax.tsv
 * CanSNPer
@@ -41,4 +41,5 @@ To create or format output for downstream metagenomic read classification databa
   * Using the ncbi-genome-download tool
   * From the GTDB representative genome tarball
 
-
+# Exporing the FlexTaxD database
+The FlexTaxD database (Fdb) can be compiled into a downstream metagenomic read classification tool using the `flextaxd-create` command supplied with `--create_db` and `--dbprogram` arguments. Optionally, structured files can be exported (for manual import to downstream software) by invoking the `flextaxd` command supplied with `--outdir`, `--dump`, and optionally `--dbprogram` arguments. Additional formatting options exist, see `flextaxd --help`

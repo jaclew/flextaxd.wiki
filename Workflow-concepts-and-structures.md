@@ -38,7 +38,7 @@ To create or format output for downstream metagenomic read classification databa
   * Downloading and unpacking genome sets from GTDB representative genomes tarball
   * Custom genome files
 * Letting FlexTaxD download the genomes
-  * Using the ncbi-genome-download tool
+  * Using the `ncbi-genome-download` tool
   * From the GTDB representative genome tarball
 
 # Exporing the FlexTaxD database

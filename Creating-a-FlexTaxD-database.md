@@ -50,19 +50,19 @@ Test files are located in the folder "example_data".
 ### With genomes (default usage: downstream analysis using genomes possible)
 Make sure that all genomes of interest has been downloaded prior to building the Fdb. Information of the accession2taxid-file need to be matched with information in the genome fasta-files.
 ```
-flextaxd --db francisellaceae.fdb --taxonomy_file nodes.dmp --taxonomy_type NCBI --genomeid2taxid nucl_gb.accession2taxid.gz --genomes_path genomes
+flextaxd --db ncbi.fdb --taxonomy_file nodes.dmp --taxonomy_type NCBI --genomeid2taxid nucl_gb.accession2taxid.gz --genomes_path genomes
 ```
 ### Without genomes (taxonomy only, no mapping between taxonomy and genome files possible)
 ```
-flextaxd --db francisellaceae.fdb --taxonomy_file nodes.dmp --taxonomy_type NCBI
+flextaxd --db ncbi.fdb --taxonomy_file nodes.dmp --taxonomy_type NCBI
 ```
 
 ## Using GTDB taxonomy
 ```
-flextaxd --db francisellaceae.fdb --taxonomy_file bac120_taxonomy.tsv --taxonomy_type GTDB
+flextaxd --db gtdb.fdb --taxonomy_file bac120_taxonomy.tsv --taxonomy_type GTDB
 ```
 
-## Using test datasets taxonomy
+## Using test datasets taxonomy (_francisellaceae_)
 ### FlexTaxD format
 ```
 flextaxd --db francisellaceae.fdb --taxonomy_file ftd.tree2tax.tsv --genomeid2taxid genomes_map.tsv

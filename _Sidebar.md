@@ -2,5 +2,4 @@
 
 [Creating a FlexTaxD database](Creating-a-FlexTaxD-database)
 
-Introduction
-link
+[Workflow concepts and structures](Workflow-concepts-and-structures)

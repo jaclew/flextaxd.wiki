@@ -1,0 +1,34 @@
+# Introduction
+Manage taxonomic databases easily with FlexTaxD, your swiss army-knife for taxonomic databases. Different formatting practices across current taxonomic databases such as NCBI and GTDB make it difficult to incorporate information from multiple databases. Incorporating custom taxonomies and datasets is also a time-consuming process that requires expertise. Additionally, downstream analysis software for tasks such as metagenomic read classification requires data to be structured in unique ways. With FlexTaxD, you can import taxonomic information from various sources to create a FlexTaxD-database (Fdb). The Fdb allows for merging of taxonomy from different sources and importing of custom taxonomy. Once the taxonomic Fdb is complete, FlexTaxD can compile the Fdb into a metagenomic read classification database (Kraken2, Krakenuniq, Ganon) or output it formatted according to various metagenomic read classification software (Kraken2, Krakenuniq, Ganon, Centrifugre, Bracken).
+
+Detailed pages for each description below are listed in the menu to the right.
+
+# Workflow
+FlexTaxD includes two major commands, `flextaxd` and `flextaxd-create`, that are modular and may be called multiple times during the workflow. The commands are used to import external taxonomy, create the FlexTaxD-database, modify taxonomy, import additional external or custom taxonomy, downloading genomes, and compiling downstream metagenomic read classification databases.
+
+# Importing taxonomy
+The following formats and files for taxonomy are supported by FlexTaxD:
+* NCBI
+  * names.dmp
+  * nodes.dmp
+  * [*_accession2taxid]
+* GTDB
+  * *_taxonomy.tsv
+* FlexTaxD-formatted (FTD)
+  * tree2tax.tsv
+  * genome2tax.tsv
+* CanSNPer
+  * tree2tax.txt
+  * genome2tax.tsv
+
+Please see page "File formats" for details on file formats.
+
+# FlexTaxD file-structure
+The core file structure of a FlexTaxD directory include
+* Taxonomic file(s) to crease the FlexTaxD database (Fdb)
+  * [additional taxonomic file(s) to modify the Fdb]
+* The Fdb
+* A directory of genome files
+* A temporary directory for intermediary files (optionally kept after execution finish)
+
+

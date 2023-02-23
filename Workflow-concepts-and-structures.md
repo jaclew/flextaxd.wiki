@@ -29,6 +29,6 @@ The core file structure of a FlexTaxD directory include
   * [additional taxonomic file(s) to modify the Fdb]
 * The Fdb
 * A directory of genome files
-* A temporary directory for intermediary files (optionally kept after execution finish)
+* A temporary directory for intermediate files (optionally kept after execution finish)
 
 

@@ -33,6 +33,7 @@ gunzip bac120_taxonomy.tsv.gz
 ```
 
 ## Taxonomy from test files
+Test files are located in the folder "example_data".
 ### FlexTaxD format
 - ftd.tree2tax.tsv
 - genomes_map.tsv

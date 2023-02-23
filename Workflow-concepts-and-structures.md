@@ -8,7 +8,7 @@ FlexTaxD includes two major commands, `flextaxd` and `flextaxd-create`, that are
 
 # FlexTaxD file-structure
 The core file structure of a FlexTaxD directory include
-* Taxonomic file(s) to create the FlexTaxD database (Fdb)
+* Taxonomic input file(s) to create the FlexTaxD database (Fdb)
   * [additional taxonomic file(s) to modify the Fdb]
 * The Fdb
 * [A directory of genome files]

@@ -1,4 +1,4 @@
-# Obtaining taxonomy
+# Obtaining input taxonomy
 Taxonomy-files are required to create the FlexTaxD database (Fdb). These can be obtained from, e.g., NCBI and GTDB. Alternatively, find one of the test datasets using _Francisellaceae_ in the example_data folder.
 
 ## Taxonomy from NCBI

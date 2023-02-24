@@ -1,5 +1,5 @@
 # Visualising a FlexTaxD database
-Visualisation of taxonomic databases is critical to understand the relation between different organisms. Using a GTDB-database (or any of the example datasets), a visualisation of the FlexTaxD database (Fdb) is performed through invoking the following command:
+Visualisation of taxonomic databases is critical to understand the relation between different organisms. Using a GTDB-database (or any of the _Francisellaceae_ example datasets), a visualisation of the FlexTaxD database (Fdb) is performed through invoking the following command:
 
 ```flextaxd --db gtdb.fdb --vis_type --vis_node "Francisellaceae" --vis_depth 0```
 ![francisellaceae](https://user-images.githubusercontent.com/42406523/221138811-048763dc-395e-4434-b6bd-6d30e1b1ffe7.png)

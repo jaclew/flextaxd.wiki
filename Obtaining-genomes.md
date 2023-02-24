@@ -10,9 +10,9 @@ Genome sequences can be downloaded from the latest GTDB representative genome da
 A specific GTDB representative genome dataset link can be provided by ```--rep_path```
 
 # Automated download of missing genomes
-FlexTaxD will identify the missing genomes (of the example database _francisellaceae_) and prompt for download and attempt to download these from NCBI.
+FlexTaxD will identify the missing genomes, rompt for download, and attempt to download these from NCBI.
 ```flextaxd-create --db francisellaceae.fdb --genomes_path genomes```
-Please note that this operation is not optimal for download of many thousands of genomes.
+Please be wary that this operation is not optimal for download of many thousands of genomes.
 
 # Obtaining list of missing genome accession numbers
 FlexTaxD will identify the missing genomes (of the example database _francisellaceae_) and output the accession numbers of these into the file "FlexTaxD.missing", located within the temporary directory. Specify the ```--keep``` argument to keep this folder after execution:

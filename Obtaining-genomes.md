@@ -1,4 +1,4 @@
-# Introduction
+# Genome sequences
 To generate or format output for downstream metagenomic read classification databases, genome sequences are required by FlexTaxD. These sequences must be collected and stored under a single folder, and can be obtained either manually or through FlexTaxD.
 
 # FlexTaxD database built using NCBI taxonomy

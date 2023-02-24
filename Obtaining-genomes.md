@@ -12,7 +12,7 @@ A specific GTDB representative genome dataset link can be provided by ```--rep_p
 
 # Automated download of missing genomes
 FlexTaxD will identify the missing genomes, rompt for download, and attempt to download these from NCBI. Optionally, the number of download-processes to execute in parallel can be specified.
-```flextaxd-create --db francisellaceae.fdb --genomes_path genomes [--processes <num>]```
+```flextaxd-create --db francisellaceae.fdb --genomes_path genomes --processes 20```
 Please be wary that this operation is not optimal for download of many thousands of genomes.
 
 # Obtaining list of missing genome accession numbers

@@ -80,5 +80,8 @@ Note that the old _tularensis_ leaf-node has become a branch-node. The name of t
 ```
 flextaxd --db francisellaceae_tul.fdb --rename_from Francisellaceae_Francisella_tularensis_GCF_000008985.1 --rename_to tul0
 ```
+After executing the visualising-command again:
 ![francisellaceae_tularensis](https://user-images.githubusercontent.com/42406523/221912851-7398d8c6-a231-4011-8146-a96cfc8e16e3.png)
 **Figure 2:** The _Francisellaceae_ database with _tularensis_ expansion. The replaced node is indicated by a red box.
+
+

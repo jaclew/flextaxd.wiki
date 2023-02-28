@@ -23,7 +23,7 @@ Visualise the Fdb:
 flextaxd --db francisellaceae.fdb --vis_type tree --vis_node root --vis_depth 0 --vis_label_size 7
 ```
 ![francisellaceae](https://user-images.githubusercontent.com/42406523/221895087-cfa1756d-2220-407d-a9a1-a46f3066b8f3.png)
-The _Francisellaceae_ database with _tularensis_ species marked by a red box.
+**Figure 1:** The _Francisellaceae_ database with _tularensis_ species marked by a red box.
 
 Modifying the Fdb, expanding _tularensis_ taxonomy by replacing _tularensis_-node:
 ```

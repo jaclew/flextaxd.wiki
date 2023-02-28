@@ -33,9 +33,3 @@ git clone https://github.com/FOI-Bioinformatics/flextaxd
 cd flextaxd
 python setup.py install
 ```
-
-Using Pip:
-```
-git clone https://github.com/FOI-Bioinformatics/flextaxd
-pip install flextaxd/
-```

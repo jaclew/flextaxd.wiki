@@ -14,3 +14,17 @@ Optionally, a downstream read classifier is installed to enable FlexTaxD to comp
 Please note that Kraken2 and Krakenuniq use different versions of a share codebase and thus can not be installed parallel to each other inside the environment.
 
 Export formatted to other read classifiers and custom formatting are supported.
+
+# Installation from source
+FlexTaxD is coded in Python3 and can be installed from this repository:
+```
+git clone https://github.com/FOI-Bioinformatics/flextaxd
+cd flextaxd
+python setup.py install
+```
+
+Using Pip:
+```
+git clone https://github.com/FOI-Bioinformatics/flextaxd
+pip install flextaxd/
+```

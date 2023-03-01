@@ -78,3 +78,26 @@ cp ncbi.fdb ncbi_tularensis.fdb
 ```
 flextaxd --db ncbi_tularensis.fdb --vis_type tree --vis_node Francisellaceae --vis_depth 0 --vis_label_size 7
 ```
+![ncbi_francisellaceae](https://user-images.githubusercontent.com/42406523/222191619-276d7117-b66f-4a59-87ec-f8ccd0ff99c0.png)
+**Figure 1:** The NCBI database, showing Francisellaceae-subtree. The tularensis node is indicated by a red box.
+
+**Expanding the tularensis node with custom taxonomy:**
+```
+flextaxd --db ncbi_tularensis.fdb --mod_file ftd.tree2tax.tul.tsv --genomeid2taxid genomes_map.tul.tsv --parent "Francisella tularensis" --replace
+```
+
+**Visualise the Francisellaceae sub-tree of the Fdb, after modification:**
+flextaxd --db ncbi_tularensis.fdb --vis_type tree --vis_node Francisellaceae --vis_depth 0 --vis_label_size 7
+![ncbi_francisellaceae_tularensis](https://user-images.githubusercontent.com/42406523/222191785-28ecb50a-5bc8-49f3-8993-0ea924fc2c82.png)
+**Figure 2:** The NCBI database, showing Francisellaceae-subtree including the expansion of tularensis (indicated by a red box).
+
+**Building the Kraken2 database:**
+```
+flextaxd-create --db ncbi_tularensis.fdb --genomes_path genomes --dbprogram kraken2 --create_db --db_name kraken2.ncbi_bac120_tularensis --processes 20
+
+# When prompted, let FlexTaxD download the genomes of the tularensis-expansion:
+
+>There is a discrepancy of genomes found in the database and the specified genome-folder, 36325 genomes were found and 9 genomes are missing.
+>You may want to purge your database from missing genomes using "flextaxd --purge_database"
+>Do you want to download these genomes from NCBI? (y)es, (n)o, (c)ancel: y
+```

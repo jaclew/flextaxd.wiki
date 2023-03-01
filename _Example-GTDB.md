@@ -45,7 +45,9 @@ wget https://github.com/jaclew/flextaxd/raw/master/example_data/tularensis/genom
 ```
 
 **Make a copy of the GTDB-database for modification:**
-```cp gtdb.fdb gtdb_tularensis.fdb```
+```
+cp gtdb.fdb gtdb_tularensis.fdb
+```
 
 **Visualise the _Francisellaceae_ sub-tree of the Fdb:**
 ```

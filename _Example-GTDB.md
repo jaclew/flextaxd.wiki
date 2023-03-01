@@ -19,7 +19,7 @@ gunzip bac120_taxonomy.tsv.gz
 flextaxd --db gtdb.fdb --taxonomy_file bac120_taxonomy.tsv --taxonomy_type GTDB
 ```
 
-**Downloading genomes (GTDB representative genomes):**
+**Downloading genomes (GTDB representative genomes; warning: this file is ~61 GB):**
 ```
 flextaxd-create --db gtdb.fdb --genomes_path genomes --download
 ```

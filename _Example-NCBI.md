@@ -19,7 +19,7 @@ unzip taxdmp.zip names.dmp nodes.dmp
 
 **Obtain genome sequence files:**
 ```
-# Download genomes at "chromosome" or "complete" levels from RefSeq
+# Download genomes at "chromosome" or "complete" levels from RefSeq. Warning: This operation downloads a ~45 GB file that needs to be decompressed.
 datasets download genome taxon --assembly-source RefSeq --assembly-level chromosome,complete Bacteria
 
 # Unpack the downloaded ZIP-file

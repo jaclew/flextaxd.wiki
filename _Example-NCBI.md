@@ -42,7 +42,7 @@ datasets download genome taxon --assembly-source RefSeq --assembly-level chromos
 datasets download genome taxon --assembly-source RefSeq --assembly-level chromosome,complete Yersinia --filename yersinia.zip
 datasets download genome taxon --assembly-source RefSeq --assembly-level chromosome,complete Escherichia --filename escherichia.zip
 ```
-The zip-files are extracted similarly as above.
+The zip-files are unpacked and processed similar to above.
 
 **Create the Fdb:**
 ```

@@ -51,7 +51,8 @@ flextaxd --db ncbi.fdb --taxonomy_file nodes.dmp --taxonomy_type NCBI --genomeid
 
 **Clean the Fdb to remove non-annotated genomes with no downloaded sequences:**
 ```
-flextaxd --db ncbi.fdb --clean_database
+# For some reason, without --taxonomy_type NCBI specified there is an error during database clean. Need to check it with David...
+flextaxd --db ncbi.fdb --clean_database --taxonomy_type NCBI
 ```
 
 **Building the Kraken2 database:**

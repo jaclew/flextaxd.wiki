@@ -41,7 +41,7 @@ mkdir genomes
 find gtdb_genomes_reps* -name "*fna.gz" -exec mv {} genomes/ \;
 ```
 
-**Because the GTDB taxonomy-table include all GTDB datasets in addition to the representative genomes, a purge of genomes is required:**
+**Because the GTDB taxonomy file include all GTDB datasets in addition to the representative genomes, a purge of genomes is required:**
 ```
 flextaxd --db gtdb.fdb --purge_database genomes --purge_database_force
 ```

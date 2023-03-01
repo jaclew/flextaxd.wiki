@@ -36,6 +36,14 @@ find genomes -name "*fna" -exec gzip {} \;
 find genomes -name "*fna" | parallel -j 20 'gzip {}'
 ```
 
+Alternatively, specific taxonomy may be requested:
+```
+datasets download genome taxon --assembly-source RefSeq --assembly-level chromosome,complete Francisella --filename francisella.zip
+datasets download genome taxon --assembly-source RefSeq --assembly-level chromosome,complete Yersinia --filename yersinia.zip
+datasets download genome taxon --assembly-source RefSeq --assembly-level chromosome,complete Escherichia --filename escherichia.zip
+```
+The zip-files are extracted similarly as above.
+
 **Create the Fdb:**
 ```
 flextaxd --db ncbi.fdb --taxonomy_file nodes.dmp --taxonomy_type NCBI --genomeid2taxid nucl_gb.accession2taxid.gz --genomes_path genomes

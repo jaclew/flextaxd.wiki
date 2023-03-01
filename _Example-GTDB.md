@@ -64,3 +64,5 @@ flextaxd --db gtdb_tularensis.fdb --mod_file ftd.tree2tax.tul.tsv --genomeid2tax
 ```
 flextaxd --db gtdb_tularensis.fdb --vis_type tree --vis_node Francisellaceae --vis_depth 0 --vis_label_size 7
 ```
+![gtdb_francisellaceae_tularensis](https://user-images.githubusercontent.com/42406523/222120563-f4329b20-34c6-4289-9bb2-6738427cd53f.png)
+**Figure 1:** The GTDB database, showing _Francisellaceae_-subtree including the expansion of _tularensis_ (indicated by a red box).

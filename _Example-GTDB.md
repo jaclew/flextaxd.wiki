@@ -34,3 +34,5 @@ The argument `--purge_database` traverses the directory of genome-files and remo
 ```
 flextaxd-create --db gtdb.fdb --genomes_path genomes --dbprogram kraken2 --create_db --db_name kraken2.gtdb_bac120 --processes 20
 ```
+
+## Optional: Expansion of _tularensis_ group

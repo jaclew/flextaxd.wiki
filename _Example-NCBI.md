@@ -36,7 +36,7 @@ find genomes -name "*fna" -exec gzip {} \;
 find genomes -name "*fna" | parallel -j 20 'gzip {}'
 ```
 
-Alternatively, specific taxonomy may be requested:
+Alternatively, specific taxonomy may be downloaded:
 ```
 datasets download genome taxon --assembly-source RefSeq --assembly-level chromosome,complete Francisella --filename francisella.zip
 datasets download genome taxon --assembly-source RefSeq --assembly-level chromosome,complete Yersinia --filename yersinia.zip

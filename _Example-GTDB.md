@@ -66,3 +66,15 @@ flextaxd --db gtdb_tularensis.fdb --vis_type tree --vis_node Francisellaceae --v
 ```
 ![gtdb_francisellaceae_tularensis](https://user-images.githubusercontent.com/42406523/222120563-f4329b20-34c6-4289-9bb2-6738427cd53f.png)
 **Figure 1:** The GTDB database, showing _Francisellaceae_-subtree including the expansion of _tularensis_ (indicated by a red box).
+
+**Building the Kraken2 database:**
+```
+flextaxd-create --db gtdb_tularensis.fdb --genomes_path genomes --dbprogram kraken2 --create_db --db_name kraken2.gtdb_bac120_tularensis --processes 20
+
+# When prompted, we let FlexTaxD download the genomes of the tularensis-expansion:
+
+>There is a discrepancy of genomes found in the database and the specified genome-folder, 62290 genomes were found and 9 genomes are missing.
+>You may want to purge your database from missing genomes using "flextaxd --purge_database"
+>Do you want to download these genomes from NCBI? (y)es, (n)o, (c)ancel: y
+
+```

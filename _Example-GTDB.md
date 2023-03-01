@@ -23,6 +23,23 @@ flextaxd --db gtdb.fdb --taxonomy_file bac120_taxonomy.tsv --taxonomy_type GTDB
 ```
 flextaxd-create --db gtdb.fdb --genomes_path genomes --download
 ```
+Download alternative 1: Custom version of GTDB.
+```
+flextaxd-create --db gtdb.fdb --genomes_path genomes --download --rep_path <URL to GTDB representative genome tarball>
+```
+
+Download alternative 2: Manual relocation of files.
+```
+# Download GTDB representative genome tarball
+wget https://data.gtdb.ecogenomic.org/releases/latest/genomic_files_reps/gtdb_genomes_reps.tar.gz
+
+# Unpack tarball
+tar -zxf gtdb_genomes_reps_r207.tar.gz
+
+# Move files to genomes-directory
+mkdir genomes
+find gtdb_genomes_reps* -name "*fna.gz" -exec mv {} genomes/ \;
+```
 
 **Because the GTDB taxonomy-table include all GTDB datasets in addition to the representative genomes, a purge of genomes is required:**
 ```

@@ -60,8 +60,8 @@ flextaxd --db ncbi.fdb --clean_database --taxonomy_type NCBI
 flextaxd-create --db ncbi.fdb --genomes_path genomes --dbprogram kraken2 --create_db --db_name kraken2.ncbi_bacteria_refseq --processes 20
 ```
 
-## Optional: Expansion of _tularensis_ group
-The NCBI-database built above provides general resolution of bacteria. However, specialists may want to expand taxonomy of interest. Below, the _tularensis_ group is expanded with custom taxonomy to increase precision.
+## Optional: Modification of _tularensis_ group
+The NCBI-database built above provides general resolution of bacteria. However, specialists may want to modify taxonomy of interest. Below, the _tularensis_ group is modified with custom taxonomy to increase precision.
 
 **Obtain modification-files (taxonomy and genome-map):**
 ```
@@ -89,7 +89,7 @@ flextaxd --db ncbi_tularensis.fdb --mod_file ftd.tree2tax.tul.tsv --genomeid2tax
 **Visualise the Francisellaceae sub-tree of the Fdb, after modification:**
 flextaxd --db ncbi_tularensis.fdb --vis_type tree --vis_node Francisellaceae --vis_depth 0 --vis_label_size 7
 ![ncbi_francisellaceae_tularensis](https://user-images.githubusercontent.com/42406523/222191785-28ecb50a-5bc8-49f3-8993-0ea924fc2c82.png)
-**Figure 2:** The NCBI database, showing Francisellaceae-subtree including the expansion of tularensis (indicated by a red box).
+**Figure 2:** The NCBI database, showing Francisellaceae-subtree including the modification of tularensis (indicated by a red box).
 
 **Building the Kraken2 database:**
 ```

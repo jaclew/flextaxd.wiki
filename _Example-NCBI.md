@@ -1,0 +1,71 @@
+# Example: NCBI
+This example covers the creation of a FlexTaxD database (Fdb) using NCBI taxonomy files followed by a compilation of the Fdb to a Kraken2-database.
+
+**Create environment using mamba (or conda) and install FlexTaxD with dependencies for visualisation and compilation of Kraken2 database:**
+```
+mamba create -n flextaxd_example flextaxd ncbi-datasets-cli inquirer biopython matplotlib kraken2
+conda activate flextaxd_example
+```
+
+**Obtain taxonomy-files:**
+```
+# Download
+wget ftp://ftp.ncbi.nih.gov/pub/taxonomy/taxdmp.zip
+wget ftp://ftp.ncbi.nih.gov/pub/taxonomy/accession2taxid/nucl_gb.accession2taxid.gz
+
+# Unpack names.dmp and nodes.dmp from taxdmp.zip
+unzip taxdmp.zip names.dmp nodes.dmp
+```
+
+**Obtain genome sequence files:**
+```
+# Download genomes at "chromosome" or "complete" levels from RefSeq
+datasets download genome taxon --assembly-source RefSeq --assembly-level chromosome,complete Bacteria
+
+# Unpack the downloaded ZIP-file
+unzip ncbi_dataset.zip
+
+# Move the downloaded genomes to a new folder
+mkdir genomes
+find ncbi_dataset -name "*fna" -exec mv {} genomes \;
+
+# Compress the downloaded genomes
+find genomes -name "*fna" -exec gzip {} \;
+
+# Compression alternative, using 'parallel' and 20 processes
+find genomes -name "*fna" | parallel -j 20 'gzip {}'
+```
+
+**Create the Fdb:**
+```
+flextaxd --db ncbi.fdb --taxonomy_file nodes.dmp --taxonomy_type NCBI --genomeid2taxid nucl_gb.accession2taxid.gz --genomes_path genomes
+```
+
+**Clean the Fdb to remove non-annotated genomes with no downloaded sequences:**
+```
+flextaxd --db ncbi.fdb --clean_database
+```
+
+**Building the Kraken2 database:**
+```
+flextaxd-create --db ncbi.fdb --genomes_path genomes --dbprogram kraken2 --create_db --db_name kraken2.ncbi_bacteria_refseq --processes 20
+```
+
+## Optional: Expansion of _tularensis_ group
+The NCBI-database built above provides general resolution of bacteria. However, specialists may want to expand taxonomy of interest. Below, the _tularensis_ group is expanded with custom taxonomy to increase precision.
+
+**Obtain modification-files (taxonomy and genome-map):**
+```
+wget https://github.com/jaclew/flextaxd/raw/master/example_data/tularensis/ftd.tree2tax.tul.tsv
+wget https://github.com/jaclew/flextaxd/raw/master/example_data/tularensis/genomes_map.tul.tsv
+```
+
+**Make a copy of the NCBI-database for modification:**
+```
+cp ncbi.fdb ncbi_tularensis.fdb
+```
+
+**Visualise the _Francisellaceae_ sub-tree of the Fdb:**
+```
+flextaxd --db ncbi_tularensis.fdb --vis_type tree --vis_node Francisellaceae --vis_depth 0 --vis_label_size 7
+```

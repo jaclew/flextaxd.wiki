@@ -96,6 +96,31 @@ flextaxd-create --db francisellaceae_tul.fdb --genomes_path genomes --dbprogram 
 ```
 First, FlexTaxD prompts to create the directory for genomes if it does not exist. Second, FlexTaxD identifies 36 genomes as missing and prompts for download. If yes is entered, FlexTaxD attempts to download these genomes from NCBI.
 
+After the download has completed, FlexTaxD proceeds to compile the Kraken2 database.
+
+```
+flextaxd-create --db francisellaceae_tul.fdb --genomes_path genomes --dbprogram kraken2 --create_db --db_name kraken2.francisellaceae --processes 20
+
+>Warning: directory for downloaded genomes does not exist, do you want to create it? (y/n): y
+>There is a discrepancy of genomes found in the database and the specified genome-folder, 0 genomes were found and 36 genomes are missing.
+>You may want to purge your database from missing genomes using "flextaxd --purge_database"
+>Do you want to download these genomes from NCBI? (y)es, (n)o, (c)ancel: y
+>                Collecting 36  records [================================================] 100% 36/36
+>[NCBI-DATASETS] Downloading: tmp//ncbi_download.zip    21.8MB done
+>Creating sequence ID to taxonomy ID map (step 1)...
+>Sequence ID to taxonomy ID map complete. [0.023s]
+>Estimating required capacity (step 2)...
+>Estimated hash table requirement: 99101256 bytes
+>Capacity estimation complete. [1.211s]
+>Building database files (step 3)...
+>Taxonomy parsed and converted.
+>CHT created with 7 bits reserved for taxid.
+>Completed processing of 1219 sequences, 74943995 bp
+>Writing data to disk...  complete.
+>Database files completed. [15.102s]
+>Database construction complete. [Total: 16.373s]
+```
+
 ### Alternative download
 To save a list of accession identifiers, FlexTaxD can be run with parameter `--keep` to save a file that lists missing genomes:
 

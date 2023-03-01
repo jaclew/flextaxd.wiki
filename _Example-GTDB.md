@@ -36,3 +36,31 @@ flextaxd-create --db gtdb.fdb --genomes_path genomes --dbprogram kraken2 --creat
 ```
 
 ## Optional: Expansion of _tularensis_ group
+The GTDB-database provides general resolution of bacteria. However, specialists may want to expand taxonomy of interest. Below, the _tularensis_ group is expanded with custom taxonomy to increase precision.
+
+**Obtain modification-files (taxonomy and genome-map):**
+```
+wget https://github.com/jaclew/flextaxd/raw/master/example_data/tularensis/ftd.tree2tax.tul.tsv
+wget https://github.com/jaclew/flextaxd/raw/master/example_data/tularensis/genomes_map.tul.tsv
+```
+
+**Make a copy of the GTDB-database for modification:**
+```cp gtdb.fdb gtdb_tularensis.fdb```
+
+**Visualise the _Francisellaceae_ sub-tree of the Fdb:**
+```
+flextaxd --db gtdb_tularensis.fdb --vis_type tree --vis_node Francisellaceae --vis_depth 0 --vis_label_size 7
+```
+
+![gtdb_francisellaceae](https://user-images.githubusercontent.com/42406523/222119219-4567f3dd-96e3-4e93-b905-92bd74f888b7.png)
+**Figure 1:** The GTDB database, showing _Francisellaceae_-subtree. The _tularensis_ node is indicated by a red box.
+
+**Expanding the _tularensis_ node with custom taxonomy:**
+```
+flextaxd --db gtdb_tularensis.fdb --mod_file ftd.tree2tax.tul.tsv --genomeid2taxid genomes_map.tul.tsv --parent "Francisella tularensis" --replace
+```
+
+**Visualise the _Francisellaceae_ sub-tree of the Fdb, after modification:**
+```
+flextaxd --db gtdb_tularensis.fdb --vis_type tree --vis_node Francisellaceae --vis_depth 0 --vis_label_size 7
+```

@@ -84,4 +84,40 @@ After executing the visualising-command again:
 ![francisellaceae_tularensis](https://user-images.githubusercontent.com/42406523/221912851-7398d8c6-a231-4011-8146-a96cfc8e16e3.png)
 **Figure 2:** The _Francisellaceae_ database with _tularensis_ expansion. The replaced node is indicated by a red box.
 
+## Obtaining genomes and exporting the Fdb to Kraken2
+FlexTaxD can download the missing genomes.
+```
+flextaxd-create --db francisellaceae_tul.fdb --genomes_path genomes --dbprogram kraken2 --create_db --db_name kraken2.francisellaceae --processes 20
+
+>Warning: directory for downloaded genomes does not exist, do you want to create it? (y/n): y
+>There is a discrepancy of genomes found in the database and the specified genome-folder, 0 genomes were found and 36 genomes are missing.
+>You may want to purge your database from missing genomes using "flextaxd --purge_database"
+>Do you want to download these genomes from NCBI? (y)es, (n)o, (c)ancel:
+```
+First, FlexTaxD prompts to create the directory for genomes if it does not exist. Second, FlexTaxD identifies 36 genomes as missing and prompts for download. If yes is entered, FlexTaxD attempts to download these genomes from NCBI.
+
+### Alternative download
+To save a list of accession identifiers, FlexTaxD can be run with parameter `--keep` to save a file that lists missing genomes:
+
+```
+flextaxd-create --db francisellaceae_tul.fdb --genomes_path another_genomes_directory --dbprogram kraken2 --create_db --db_name kraken2.francisellaceae --processes 20 --keep
+
+>Warning: directory for downloaded genomes does not exist, do you want to create it? (y/n): y
+>There is a discrepancy of genomes found in the database and the specified genome-folder, 0 genomes were found and 36 genomes are missing.
+>You may want to purge your database from missing genomes using "flextaxd --purge_database"
+>Do you want to download these genomes from NCBI? (y)es, (n)o, (c)ancel: c
+>Genomes were missing, you can find the names of these genomes in file FlexTaxD.missing, located in ./tmp directory (you might need to specify --keep)
+>Terminated.
+```
+The missing file is located by default at ./tmp/FlexTaxD.missing
+```
+head -n5 tmp/FlexTaxD.missing
+
+>GCF_001865695.1
+>GCF_008711525.1
+>GCF_007923265.1
+>GCF_003574425.1
+>GCF_000195535.1
+```
+
 

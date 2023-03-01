@@ -3,7 +3,7 @@ In this example, the [_Francisellaceae_ example dataset](/jaclew/flextaxd/tree/m
 
 Create environment using mamba (or conda) and install FlexTaxD with dependencies for visualisation and compilation of Kraken2 database
 ```
-mamba create -n flextaxd_example flextaxd ncbi-genome-download inquirer biopython matplotlib kraken2
+mamba create -n flextaxd_example flextaxd ncbi-datasets-cli inquirer biopython matplotlib kraken2
 conda activate flextaxd_example
 ```
 

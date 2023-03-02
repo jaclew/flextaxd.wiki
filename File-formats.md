@@ -45,6 +45,7 @@ The genome annotation file contains two columns, the first specifying the genome
 GCF_123456789.1    \tB.4
 GCF_987654321.1    \tB.6
 ```
+### MPI-formats
 ## GTDB
 GTDB-formatted input files contain two columns that are tab-separated, genome identifier and taxonomy. The taxonomy-column is comma-separated, indicating taxonomic level before double-underscores. FlextaxD allows one additional level of annotation for QIIME-formatted files using "x__". For example, x__subspecies, shown in the second row below:
 ```
@@ -52,7 +53,7 @@ GCF_00005111.1    d__Bacteria;p__Proteobacteria;c__Gammaproteobacteria;o__Franci
 GCF_00005211.1    d__Bacteria;p__Proteobacteria;c__Gammaproteobacteria;o__Francisellales;f__Francisellaceae;g__Francisella;s__Francisella tularensis;x__Francisella_tularensis_tularensis
 ```
 
-### CanSNPer
+## CanSNPer
 The CanSNPer format separates row entries by tab or semi-colon and is paired with the genome-annotation file shown above to locate genomes.
 ```
 F.tul.;F.tul.tul.
@@ -60,19 +61,19 @@ F.tul.;F.tul.hol.;B.4
 F.tul.;F.tul.hol.;B.6
 ```
 
-### SILVA
+## SILVA
 FlexTaxD supports a SILVA-like format, that separates taxonomy and genome identifier by semi-colon. In FlexTaxD, the genome identifier (the last element) is tab-separated as (1) taxonomic identifier, (2) rank, (3) [optional] taxonomic level.
 ```
 Bacteria;Proteobacteria;Gammaproteobacteria;Francisellales;Francisellaceae;Francisella;\t26657\tgenus\t132
 ```
 
-### Greengenes (Will be supported from version 0.4.4)
+## Greengenes (Will be supported from version 0.4.4)
 ```
 160827    \tk__Bacteria;p__Proteobacteria;c__Gammaproteobacteria;o__Legionellales;f__Francisellaceae;g__Francisella;
 535071    \tk__Bacteria;p__Proteobacteria;c__Gammaproteobacteria;o__Legionellales;f__Francisellaceae;g__Francisella;s__cantonensis; 
 ```
 
-## NCBI
+### NCBI-format
 Format specifications are available at NCBI: https://www.ncbi.nlm.nih.gov/taxonomy
 This format is tab-separated with row entries separated by tab-bar-tab and has with 3 core columns:
 ```
@@ -81,7 +82,7 @@ Bacteria             |    cellular organism   |    kingdom
 Archaea              |    cellular organism   |    kingdom
 ```
 
-# Output formats
+### Output formats
 * TSV - TAB delimited
 * NCBI formatted (first three columns)
-    * Adjusted NCBI format for downstream use (Kraken2, Centrifuge etc) contains additional columns
+    * Adjusted NCBI format for downstream use (e.g., Kraken2, Centrifuge etc) contain additional columns

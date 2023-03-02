@@ -1,5 +1,7 @@
 # File formats
 
+Listed here are the currently supported input/output formats. For example datasets, please see the [example data](https://github.com/jaclew/flextaxd/tree/master/example_data) folder.
+
 ### Supported input formats in version later than v0.4.2:
 * NCBI
 * TSV
@@ -26,33 +28,36 @@
 ## FlexTaxD standard TSV format (ftd, tab delimited)
 The file contains 2 mandatory columns (parent and child) and one optional column (rank). The first line is a header-line that identifies the columns (parent, child [,rank]). The rows describe parent-child relations of the taxonomic tree. An example is shown below, including the optional 3:rd rank-column.
 ```
-parent                             child                                     rank
-Francisella tularensis             Francisella tularensis tularensis         subspecies
-Francisella tularensis tularensis  B.6                                       subsubspecies
-Francisella tularensis tularensis  B.4                                       subsubspecies
-Francisella tularensis             Francisella tularensis holarctica         subspecies
+parent             child             rank
+F.tul.             F.tul.tul.        subspecies
+F.tul.             F.tul.hol.        subspecies
+F.tul.hol.         B.6               subsubspecies
+F.tul.hol.         B.4               subsubspecies
 ```
-![file_formats](https://user-images.githubusercontent.com/42406523/222361294-11380790-e59d-449a-b1a4-731876972c07.png)
+![file_formats](https://user-images.githubusercontent.com/42406523/222363044-4349f7d2-7cb0-4db1-831c-885d88ad5475.png)
+
+
 **Figure 1:** Illustration of tree constructed using above example.
 
-The genome annotation file will then contain the genome_id to taxonomy(node) name as annotation. The genome id has to match the names of the genomes in the genomes_path. In particular if with use of the create_kraken_database subscript. If the genome is already annotated, the annotation will be updated.
+## Genome annotation file
+The genome annotation file contains two columns, the first specifying the genome sequence file (e.g., an accession number) without extension and the second specifying the genome_id (e.g., B.6).
 ```
-GCF_00005111.1    \tFrancisella tularensis tularensis
-GCF_00005211.1    \tFrancisella tularensis tularensis
+GCF_123456789.1    \tB.6
+GCF_987654321.1    \tB.4
 ```
-## MP-style
-MP-style - Multiple Parent style or Greengenes-style
-- Full taxonomy for every node (multiple parents)
-- All taxonomy strings are strictly 7 (plus one) level and prefixed
-[(Domain/Kingdom),Phylum,Class,Order,Family,Genus,Xlevel]
+## GTDB
+GTDB-formatted input files contain two columns that are tab-separated, genome identifier and taxonomy. The taxonomy-column is comma-separated, indicating taxonomic level before double-underscores. FlextaxD allows one additional level of annotation for QIIME-formatted files using "x__". For example, x__subspecies, shown in the second row below:
+```
+GCF_00005111.1    d__Bacteria;p__Proteobacteria;c__Gammaproteobacteria;o__Francisellales;f__Francisellaceae;g__Francisella;s__Francisella tularensis
+GCF_00005211.1    d__Bacteria;p__Proteobacteria;c__Gammaproteobacteria;o__Francisellales;f__Francisellaceae;g__Francisella;s__Francisella tularensis;x__Francisella_tularensis_tularensis
+```
 
-### GTDB
-FlextaxD allows one additional level of annotation for QIIME formatted files using "x__"  x__subspecies for example se second row below
-If further specifications are required use some other custom format (Tab delimeted or NCBI).
-Observer that the genome is separated from the "tree" by tab
+### CanSNPer
+The CanSNPer format requires one line per new node and is paired with the genome-annotation file shown above to locate genomes. This format separates row entries by tab or semi-colon.
 ```
-GCF_00005111.1    \td__Bacteria;p__Proteobacteria;c__Gammaproteobacteria;o__Francisellales;f__Francisellaceae;g__Francisella;s__Francisella tularensis
-GCF_00005211.1    \td__Bacteria;p__Proteobacteria;c__Gammaproteobacteria;o__Francisellales;f__Francisellaceae;g__Francisella;s__Francisella tularensis;x__Francisella_tularensis_tularensis
+A
+A;A2
+A;A2;A3
 ```
 
 ### Greengenes (Will be supported from version 0.4.4)
@@ -66,13 +71,7 @@ GCF_00005211.1    \td__Bacteria;p__Proteobacteria;c__Gammaproteobacteria;o__Fran
 Bacteria;Proteobacteria;Gammaproteobacteria;Francisellales;Francisellaceae;Francisella;\t26657\tgenus\t132
 ```
 
-### CanSNPer
-This format is similar to MPI-style but only requires one line per new node, the tree can then be annotated with a Genome annotation file (see below) also handle tab separated trees (instead of ";" )
-```
-A
-A;A2
-A;A2;A3
-```
+
 
 ## NCBI
 See format specifications at NCBI https://www.ncbi.nlm.nih.gov/taxonomy

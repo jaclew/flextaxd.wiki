@@ -25,8 +25,8 @@ Listed here are the currently supported input/output formats. For example datase
 
 # Format specifications
 
-## FlexTaxD standard TSV format (ftd, tab delimited)
-The file contains 2 mandatory columns (parent and child) and one optional column (rank). The first line is a header-line that identifies the columns (parent, child [,rank]). The rows describe parent-child relations of the taxonomic tree. An example is shown below, including the optional 3:rd rank-column.
+## FlexTaxD standard TSV format (ftd)
+The file contains 2 mandatory columns (parent and child) and one optional column (rank), separated by tab. The first line is a header-line that identifies the columns (parent, child [,rank]). The rows describe parent-child relations of the taxonomic tree. An example is shown below, including the optional 3:rd rank-column.
 ```
 parent             child             rank
 F.tul.             F.tul.tul.        subspecies
@@ -40,10 +40,10 @@ F.tul.hol.         B.6               subsubspecies
 **Figure 1:** An illustration of the tree constructed from the ftd example taxonomy above.
 
 ## Genome annotation file
-The genome annotation file contains two columns, the first specifying the genome sequence file (e.g., an accession number or name of custom genome) without extension and the second specifying the genome_id (e.g., B.4).
+The genome annotation file contains two columns, separated by tab, the first specifying the genome sequence file (e.g., an accession number or name of custom genome) without extension and the second specifying the genome_id (e.g., B.4). This file is input paired with the ftd-format and the MPI-formats listed below that lack genome sequence information.
 ```
-GCF_123456789.1    \tB.4
-GCF_987654321.1    \tB.6
+GCF_123456789.1    B.4
+GCF_987654321.1    B.6
 ```
 ### MPI-formats
 ## GTDB

@@ -47,7 +47,7 @@ GCF_987654321.1    B.6
 ```
 ### MPI-formats
 ## GTDB
-GTDB-formatted input files contain two columns that are tab-separated, genome identifier and taxonomy. The taxonomy-column is comma-separated, indicating taxonomic level before double-underscores. FlextaxD allows one additional level of annotation for QIIME-formatted files using "x__". For example, x__subspecies, shown in the second row below:
+GTDB-formatted input files contain two columns that are tab-separated, genome identifier and taxonomy. The taxonomy subcolumn is comma-separated, indicating taxonomic level before double-underscores. FlextaxD allows one additional level of annotation for QIIME-formatted files using "x__". For example, x__subspecies, shown in the second row below:
 ```
 GCF_00005111.1    d__Bacteria;p__Proteobacteria;c__Gammaproteobacteria;o__Francisellales;f__Francisellaceae;g__Francisella;s__Francisella tularensis
 GCF_00005211.1    d__Bacteria;p__Proteobacteria;c__Gammaproteobacteria;o__Francisellales;f__Francisellaceae;g__Francisella;s__Francisella tularensis;x__Francisella_tularensis_tularensis
@@ -62,7 +62,7 @@ F.tul.;F.tul.hol.;B.6
 ```
 
 ## SILVA
-FlexTaxD supports a SILVA-like format, that separates taxonomy and genome identifier by semi-colon. In FlexTaxD, the genome identifier (the last element) is tab-separated as (1) taxonomic identifier, (2) rank, (3) [optional] taxonomic level.
+FlexTaxD supports a SILVA-like format, that separates taxonomy and genome identifier by semi-colon. In FlexTaxD, the genome identifier (the last element) subcolumn is tab-separated as (1) taxonomic identifier, (2) rank, (3) [optional] taxonomic level.
 ```
 Bacteria;Proteobacteria;Gammaproteobacteria;Francisellales;Francisellaceae;Francisella;\t26657\tgenus\t132
 ```

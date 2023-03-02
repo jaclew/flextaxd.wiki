@@ -16,7 +16,7 @@ Listed here are the currently supported input/output formats. For example datase
 * Krakenuniq
 * Ganon
 
-### Supported database input formatting (manual compilation)
+### Supported database input formatting (manual compilation required)
 * Kraken2
 * Krakenuniq
 * Ganon
